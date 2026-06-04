@@ -1,0 +1,16 @@
+{
+  "name": "tendermatch-monorepo",
+  "version": "1.0.0",
+  "description": "Tender compliance scoring platform",
+  "main": "server/server.js",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix client && npm install --prefix server",
+    "dev": "concurrently \"npm run dev --prefix client\" \"npm run start --prefix server\"",
+    "start:server": "npm run start --prefix server",
+    "build:client": "npm run build --prefix client",
+    "build": "npm run build:client"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  
+  --color-slate-950: #020617;
+  --color-slate-900: #0f172a;
+  --color-slate-800: #1e293b;
+  --color-slate-700: #334155;
+  --color-slate-600: #475569;
+  --color-slate-500: #64748b;
+  --color-slate-400: #94a3b8;
+  --color-slate-300: #cbd5e1;
+  --color-slate-200: #e2e8f0;
+  --color-slate-100: #f1f5f9;
+  --color-slate-50: #f8fafc;
+  
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-950: #022c22;
+  
+  --color-rose-500: #f43f5e;
+  --color-rose-600: #e11d48;
+  --color-rose-950: #4c0519;
+  
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-950: #451a03;
+  
+  --color-indigo-500: #6366f1;
+  --color-indigo-600: #4f46e5;
+  --color-indigo-400: #818cf8;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090d16;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+body {
+  background-color: #030712; /* slate-950/neutral-950 background */
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.05) 0px, transparent 50%),
+    radial-gradient(at 50% 0%, rgba(16, 185, 129, 0.03) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(244, 63, 94, 0.03) 0px, transparent 50%);
+  color: #f3f4f6;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reset default root alignment */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Glassmorphism utility classes */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-panel-hover:hover {
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(99, 102, 241, 0.25);
+  box-shadow: 0 10px 30px -15px rgba(99, 102, 241, 0.2);
+}
+
+/* Glow animations */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.05); }
+}
+
+.glow-overlay-indigo {
+  filter: blur(80px);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+  animation: pulse-slow 8s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.glow-overlay-emerald {
+  filter: blur(80px);
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+  animation: pulse-slow 10s infinite ease-in-out;
+  pointer-events: none;
+}
+
+/* Slide in animation */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+
+/* PDF.js text layer overrides & selection highlights */
+.pdf-page-container {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.pdf-page-container:hover {
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+.textLayer {
+  mix-blend-mode: multiply;
+  opacity: 1 !important;
+  color: transparent !important;
+}
+
+.textLayer ::selection {
+  background: rgba(99, 102, 241, 0.3) !important;
+}
+
+/* PDF highlights styles */
+.pdf-highlight {
+  background-color: transparent !important;
+  color: transparent !important;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  pointer-events: auto !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pdf-highlight-matched {
+  background-color: rgba(16, 185, 129, 0.25) !important; /* Emerald green */
+  border-bottom-color: rgba(16, 185, 129, 0.8) !important;
+}
+.pdf-highlight-matched:hover {
+  background-color: rgba(16, 185, 129, 0.45) !important;
+}
+
+.pdf-highlight-partial {
+  background-color: rgba(245, 158, 11, 0.25) !important; /* Orange/amber */
+  border-bottom-color: rgba(245, 158, 11, 0.8) !important;
+}
+.pdf-highlight-partial:hover {
+  background-color: rgba(245, 158, 11, 0.45) !important;
+}
+
+.pdf-highlight-missing {
+  background-color: rgba(244, 63, 94, 0.25) !important; /* Rose/red */
+  border-bottom-color: rgba(244, 63, 94, 0.8) !important;
+}
+.pdf-highlight-missing:hover {
+  background-color: rgba(244, 63, 94, 0.45) !important;
+}
+
+.pdf-highlight-search {
+  background-color: rgba(234, 179, 8, 0.3) !important; /* Yellow search */
+  border-bottom-color: rgba(234, 179, 8, 0.7) !important;
+}
+
+.active-highlight-element {
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.6);
+  outline: 2px solid rgba(99, 102, 241, 0.8);
+  outline-offset: 1px;
+  animation: pulseHighlight 1.5s infinite;
+}
+
+@keyframes pulseHighlight {
+  0%, 100% { outline-color: rgba(99, 102, 241, 0.8); }
+  50% { outline-color: rgba(99, 102, 241, 0.3); }
+}
+
+/* Custom scrollbar utility for document viewers */
+.custom-viewer-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-viewer-scrollbar::-webkit-scrollbar-track {
+  background: rgba(2, 6, 23, 0.3);
+}
+.custom-viewer-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(30, 41, 59, 0.8);
+  border-radius: 9999px;
+}
+.custom-viewer-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(71, 85, 105, 0.8);
+}
+
